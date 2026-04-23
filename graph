@@ -1,0 +1,79 @@
+class Node:
+    def __init__(self, key):
+        self.key = key
+        self.left = None
+        self.right = None
+
+class BST:
+    def __init__(self):
+        self.root = None
+
+    def insert(self, key):
+
+        if self.root is None:
+            self.root = Node(key)
+        else:
+            self._insert_recursive(self.root, key)
+
+    def _insert_recursive(self, curr, key):
+        if key < curr.key:
+            if curr.left is None:
+                curr.left = Node(key)
+            else:
+                self._insert_recursive(curr.left, key)
+        else:
+            if curr.right is None:
+                curr.right = Node(key)
+            else:
+                self._insert_recursive(curr.right, key)
+
+    def display(self, node, level=0):
+
+        if node is not None:
+            self.display(node.right, level + 1)
+            print(' ' * 4 * level + '->', node.key)
+            self.display(node.left, level + 1)
+
+    def get_sum_k_largest(self, k):
+
+        self.count = 0
+        self.total_sum = 0
+        self._reverse_inorder(self.root, k)
+        return self.total_sum
+
+    def _reverse_inorder(self, node, k):
+        if node is None or self.count >= k:
+            return
+
+
+        self._reverse_inorder(node.right, k)
+
+
+        if self.count < k:
+            self.count += 1
+            self.total_sum += node.key
+
+
+        self._reverse_inorder(node.left, k)
+
+def main():
+    tree = BST()
+    
+
+    print("Enter the values for the BST separated by spaces:")
+    values = list(map(int, input().split()))
+    for val in values:
+        tree.insert(val)
+
+    k = int(input("Enter the value for k: "))
+
+
+    print("\n--- Tree Structure (Right-to-Left representation) ---")
+    tree.display(tree.root)
+
+
+    result = tree.get_sum_k_largest(k)
+    print(f"\nSum of the {k} largest elements: {result}")
+
+if __name__ == "__main__":
+    main()
